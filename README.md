@@ -19,10 +19,11 @@ gets an outward **blend rim** driven by `disasterPolygonEdgeCurve`:
 
 - The rim follows the terrain at every offset ring, not just the boundary, so
   it stays glued to slopes and valleys.
-- A five-ring smootherstep profile is flat at the class top and flat at the
+- A multi-ring smootherstep profile is flat at the class top and flat at the
   terrain contact, producing a soft shoulder similar to the topomapper style.
-- Ring spacing and level count adapt to the blend width, keeping the rim stable
-  at corners and short edges.
+- Ring spacing and level count adapt to the blend width and terrain resolution.
+- The rim shares the slab's boundary vertices, so the top and rim form a
+  watertight shell.
 - `0` restores the old vertical-wall behaviour. Default is now **2.0 mm**.
 
 ### More export formats
