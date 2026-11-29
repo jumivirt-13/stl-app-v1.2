@@ -12,6 +12,12 @@ layers, roads/rivers, and map-margin furniture.
 
 ## What's new in 1.2
 
+### AOI shape
+
+- The drawn rectangle's scale is now measured with a short probe near the draw
+  centre, so even a large square draw stays square instead of falling back to a
+  taller ground box when the probe point lands outside the view.
+
 ### Smoother disaster polygon blending
 
 Disaster polygon classes no longer end in a hard retaining wall. Each class
@@ -21,17 +27,20 @@ gets an outward **blend rim** driven by `disasterPolygonEdgeCurve`:
   it stays glued to slopes and valleys.
 - A multi-ring smootherstep profile is flat at the class top and flat at the
   terrain contact, producing a soft shoulder similar to the topomapper style.
+- Coarse polygon corners get one Chaikin corner-cutting pass before the rim is
+  built, so the outline reads as smooth rather than faceted.
 - Ring spacing and level count adapt to the blend width and terrain resolution.
 - The rim shares the slab's boundary vertices, so the top and rim form a
   watertight shell.
-- `0` restores the old vertical-wall behaviour. Default is now **2.0 mm**.
+- `0` restores the old vertical-wall behaviour. Default is now **4.0 mm**.
 
 ### More export formats
 
 The wizard now exports **STL**, **3MF**, or **OBJ** from the same built model:
 
 - **STL** - binary, same as before.
-- **3MF** - OPC ZIP package with one mesh object, `unit="millimeter"`.
+- **3MF** - OPC ZIP package with one mesh object, `unit="millimeter"`; ZIP
+  entries are raw-DEFLATE compressed so large models download reliably.
 - **OBJ** - plain text vertices + triangles, with a unit comment.
 - The format selector is in **Part 5**; switching format does not rebuild the
   model, it re-serializes the existing mesh.
@@ -42,7 +51,8 @@ The wizard now exports **STL**, **3MF**, or **OBJ** from the same built model:
 - `exportScene` now returns a format-neutral `MeshData` (Float32 positions +
   Uint32 indices) instead of a finished Blob.
 - `writeMesh.ts` contains STL / OBJ / 3MF writers; `zipStore.ts` is a small
-  stored-ZIP writer so no extra runtime dependency is bundled.
+  ZIP writer using the browser's native `CompressionStream`, so no extra
+  runtime dependency is bundled.
 - The 3MF and OBJ writers compact vertices and skip degenerate / non-finite
   triangles, so slicers receive clean indices.
 
@@ -88,7 +98,7 @@ behaviour.
 | --- | --- | --- |
 | Default export format | STL | Builder settings, "Export" |
 | Export format | STL | Runtime Part 5 |
-| Disaster polygon blend width | 2.0 mm | Runtime + builder (`disasterPolygonEdgeCurve`) |
+| Disaster polygon blend width | 4.0 mm | Runtime + builder (`disasterPolygonEdgeCurve`) |
 
 `disasterPolygonEdgeCurve` keeps its old key for compatibility; `0` still means
 a vertical wall.
@@ -106,7 +116,7 @@ src/
   runtime/lib/exportScene.ts Geometry: terrain, layers, disaster, layout
   runtime/lib/writeMesh.ts   STL / OBJ / 3MF serializers
   runtime/lib/writeStl.ts    Legacy STL helper (re-exports writeMesh)
-  runtime/lib/zipStore.ts    Minimal stored ZIP writer for 3MF
+  runtime/lib/zipStore.ts    Minimal ZIP writer (stored + raw DEFLATE) for 3MF
   runtime/lib/preview3d.ts   WebGL preview
 ```
 

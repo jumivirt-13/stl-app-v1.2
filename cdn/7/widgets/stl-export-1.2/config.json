@@ -1,5 +1,6 @@
 {
   "exportFormat": "stl",
+  "disasterPolygonEdgeCurve": 4.0,
   "includePolygons": true,
   "polygonWallHeight": 4,
   "polygonWallHalfWidth": 1.5,
