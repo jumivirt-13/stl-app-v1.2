@@ -74,9 +74,13 @@ The wizard now exports **STL**, **3MF**, or **OBJ** from the same built model:
 - **Scene layers** - buildings and other 3D meshes, optionally simplified,
   clipped to the AOI, lifted onto the terrain, with foundation pads.
 - **Administrative boundaries** - village/district/city/province/country walls
-  as a tactile dash-dot code following the terrain.
+  as a tactile dash-dot code following the terrain. Boundary lines are
+  generalized with RDP using the dash/dot/gap size, and the pattern spacing is
+  fitted to each line length so dashes and dots close cleanly without crowding
+  or a trailing break.
 - **Braille labels** - admin names on the map plus furniture labels (title,
-  scale bar, print scale) in the margin.
+  scale bar, print scale) in the margin. Only dot radius and dome height are
+  set manually; pitch and cell spacing follow standard Braille ratios.
 - **Disaster data** - polygon classes with per-class heights and blended rims,
   polyline half-pipe walls, point domes, and raster contour bands with
   severity texture dots.
