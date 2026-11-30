@@ -23,8 +23,9 @@ layers, roads/rivers, and map-margin furniture.
 Disaster polygons are no longer built as separate raised slabs. Following
 Topomapper's approach, the terrain height field itself is modified:
 
-- A two-pass centre-weighted blur softens DEM sampling noise before any height
-  is added.
+- The terrain mesh is sampled at the finest available DEM resolution by default
+  (or a custom cell size in metres); a light two-pass blur (0.15) only softens
+  sampling noise and can be set to 0 for full detail.
 - For each terrain vertex, a signed distance to the disaster polygon boundary
   is computed. Inside the polygon the full class height is added; outside, a
   smootherstep falloff over `disasterPolygonEdgeCurve` grades it back to the
@@ -101,6 +102,8 @@ behaviour.
 | Default export format | STL | Builder settings, "Export" |
 | Export format | STL | Runtime Part 5 |
 | Disaster polygon blend width | 4.0 mm | Runtime + builder (`disasterPolygonEdgeCurve`) |
+| DEM resolution | Finest available | Runtime "Terrain" + builder (`terrainDemResolutionMode`, `terrainDemResolutionM`) |
+| Blend smoothing | 0.15 | Runtime "Terrain" + builder (`terrainBlendSmoothing`) |
 
 `disasterPolygonEdgeCurve` keeps its old key for compatibility; `0` still means
 a vertical wall.

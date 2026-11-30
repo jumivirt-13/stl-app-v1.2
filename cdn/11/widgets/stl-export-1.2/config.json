@@ -1,5 +1,8 @@
 {
   "exportFormat": "stl",
+  "terrainDemResolutionMode": "finest",
+  "terrainDemResolutionM": 5,
+  "terrainBlendSmoothing": 0.15,
   "disasterPolygonEdgeCurve": 4.0,
   "includePolygons": true,
   "polygonWallHeight": 4,
