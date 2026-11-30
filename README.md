@@ -77,7 +77,8 @@ The wizard now exports **STL**, **3MF**, or **OBJ** from the same built model:
   as a tactile dash-dot code following the terrain. Boundary lines are
   generalized with RDP using the dash/dot/gap size, and the pattern spacing is
   fitted to each line length so dashes and dots close cleanly without crowding
-  or a trailing break.
+  or a trailing break. Dashes use one terrain normal on smooth ground and split
+  adaptively at sharp peaks/ridges so each part stays perpendicular locally.
 - **Braille labels** - admin names on the map plus furniture labels (title,
   scale bar, print scale) in the margin. Only dot radius and dome height are
   set manually; pitch and cell spacing follow standard Braille ratios.
