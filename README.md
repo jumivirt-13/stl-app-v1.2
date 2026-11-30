@@ -29,9 +29,9 @@ gets an outward **blend rim** driven by `disasterPolygonEdgeCurve`:
   terrain contact, producing a soft shoulder similar to the topomapper style.
 - Coarse polygon corners get one Chaikin corner-cutting pass before the rim is
   built, so the outline reads as smooth rather than faceted.
-- The draped top is subdivided before terrain refinement, and its interior z
-  values are lightly averaged, so long ear-clipping diagonals no longer print
-  as radial lines across the polygon.
+- The draped top is now triangulated from a regular interior grid with
+  Delaunay triangulation instead of an ear-clipping fan, so no radial lines
+  print across the polygon.
 - Ring spacing and level count adapt to the blend width and terrain resolution.
 - The rim shares the slab's boundary vertices, so the top and rim form a
   watertight shell.
