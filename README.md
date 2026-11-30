@@ -115,6 +115,7 @@ behaviour.
 | Disaster polygon blend width | 4.0 mm | Runtime + builder (`disasterPolygonEdgeCurve`) |
 | DEM resolution | Finest available | Runtime "Terrain" + builder (`terrainDemResolutionMode`, `terrainDemResolutionM`) |
 | Blend smoothing | 0.3 with Auto, 0.15 otherwise | Runtime "Terrain" + builder (`terrainBlendSmoothing`) |
+| Plate edge clearance | 2 mm | Runtime "Labels" + builder (`furniturePlateClearance`) |
 
 `disasterPolygonEdgeCurve` keeps its old key for compatibility; `0` still means
 a vertical wall.

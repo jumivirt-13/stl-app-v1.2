@@ -2,6 +2,7 @@
   "exportFormat": "stl",
   "labelDotRadius": 0.8,
   "furnitureLabelDotRadius": 0.8,
+  "furniturePlateClearance": 2,
   "terrainDemResolutionMode": "finest",
   "terrainDemResolutionM": 5,
   "disasterPolygonEdgeCurve": 4.0,
