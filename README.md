@@ -28,6 +28,10 @@ Topomapper's approach, the terrain height field itself is modified:
   sampling noise and can be set to 0 for full detail. The `Auto` resolution
   preset keeps the original coarser, smoother look (0.3 blur) so hazard
   classes read more clearly as distinct zones.
+- Terrain is requested from the scene's ground first (ArcGIS `Ground`, which
+  accepts the resolution presets), then from the ground elevation sampler, then
+  from World Terrain3D — so Auto/Finest no longer silently drop to the global
+  service.
 - For each terrain vertex, a signed distance to the disaster polygon boundary
   is computed. Inside the polygon the full class height is added; outside, a
   smootherstep falloff over `disasterPolygonEdgeCurve` grades it back to the
