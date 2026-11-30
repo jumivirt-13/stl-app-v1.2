@@ -20,22 +20,21 @@ layers, roads/rivers, and map-margin furniture.
 
 ### Smoother disaster polygon blending
 
-Disaster polygon classes no longer end in a hard retaining wall. Each class
-gets an outward **blend rim** driven by `disasterPolygonEdgeCurve`:
+Disaster polygons are no longer built as separate raised slabs. Following
+Topomapper's approach, the terrain height field itself is modified:
 
-- The rim follows the terrain at every offset ring, not just the boundary, so
-  it stays glued to slopes and valleys.
-- A multi-ring smootherstep profile is flat at the class top and flat at the
-  terrain contact, producing a soft shoulder similar to the topomapper style.
-- Coarse polygon corners get one Chaikin corner-cutting pass before the rim is
-  built, so the outline reads as smooth rather than faceted.
-- The draped top is now triangulated from a regular interior grid with
-  Delaunay triangulation instead of an ear-clipping fan, so no radial lines
-  print across the polygon.
-- Ring spacing and level count adapt to the blend width and terrain resolution.
-- The rim shares the slab's boundary vertices, so the top and rim form a
-  watertight shell.
-- `0` restores the old vertical-wall behaviour. Default is now **4.0 mm**.
+- A two-pass centre-weighted blur softens DEM sampling noise before any height
+  is added.
+- For each terrain vertex, a signed distance to the disaster polygon boundary
+  is computed. Inside the polygon the full class height is added; outside, a
+  smootherstep falloff over `disasterPolygonEdgeCurve` grades it back to the
+  original terrain.
+- Coarse polygon corners get one Chaikin corner-cutting pass before the
+  distance field is evaluated.
+- Because no polygon interior is triangulated separately, the radial fan lines
+  from earlier versions cannot occur.
+- Overlapping classes use the maximum contribution, so heights do not stack.
+- `0` removes the outward falloff (a sharp step). Default width is **4.0 mm**.
 
 ### More export formats
 
@@ -140,7 +139,8 @@ this repository and push.
 
 ## Version history
 
-- **1.2** - terrain-following blended disaster rims; STL/3MF/OBJ export;
+- **1.2** - smoothed terrain height field with smoothstep disaster blending;
+  STL/3MF/OBJ export;
   format-neutral mesh pipeline.
 - **1.1** - draped polygon slabs, exact terrain interpolation, rounded rims,
   half-pipe disaster lines, standing admin dots.
