@@ -77,7 +77,9 @@ The wizard now exports **STL**, **3MF**, or **OBJ** from the same built model:
   as a tactile dash-dot code following the terrain. Boundary lines are
   generalized with RDP using the dash/dot/gap size, and the pattern spacing is
   fitted to each line length so dashes and dots close cleanly without crowding
-  or a trailing break. Dashes and cylindrical dots are extruded along the local
+  or a trailing break. Shared borders between neighbouring admin polygons are
+  deduplicated so each unique boundary segment is raised once.
+  Dashes and cylindrical dots are extruded along the local
   terrain normal (not vertically); dashes split adaptively on sharp peaks.
   Horizontal shear is capped so steep slopes cannot push tops into the gap, and
   dash sub-blocks are inset at bends to avoid overlaps.
