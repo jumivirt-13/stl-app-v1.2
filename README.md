@@ -125,6 +125,10 @@ behaviour.
 All model coordinates are scaled from ground metres to plate millimetres at
 export time, so configured dash/dot/height values match the printed model.
 
+**Fit AOI to plate ON:** print scale is frozen and computed from the AOI and
+plate frame. **OFF:** print scale is editable and changing it (or the plate size
+or margins) recomputes and zooms the AOI to match that scale.
+
 `disasterPolygonEdgeCurve` keeps its old key for compatibility; `0` still means
 a vertical wall.
 
