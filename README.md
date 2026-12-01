@@ -78,7 +78,8 @@ The wizard now exports **STL**, **3MF**, or **OBJ** from the same built model:
   generalized with RDP using the dash/dot/gap size, and the pattern spacing is
   fitted to each line length so dashes and dots close cleanly without crowding
   or a trailing break. Shared borders between neighbouring admin polygons are
-  deduplicated so each unique boundary segment is raised once.
+  removed by exact segment dedupe, so only the unique input segments are raised
+  (no re-routed or merged geometry).
   Dashes and cylindrical dots are extruded along the local
   terrain normal (not vertically); dashes split adaptively on sharp peaks.
   Horizontal shear is capped so steep slopes cannot push tops into the gap, and
