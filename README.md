@@ -79,6 +79,8 @@ The wizard now exports **STL**, **3MF**, or **OBJ** from the same built model:
   fitted to each line length so dashes and dots close cleanly without crowding
   or a trailing break. Dashes and cylindrical dots are extruded along the local
   terrain normal (not vertically); dashes split adaptively on sharp peaks.
+  Horizontal shear is capped so steep slopes cannot push tops into the gap, and
+  dash sub-blocks are inset at bends to avoid overlaps.
 - **Braille labels** - admin names on the map plus furniture labels (title,
   scale bar, print scale) in the margin. Only dot radius and dome height are
   set manually; pitch and cell spacing follow standard Braille ratios.
