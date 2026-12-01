@@ -122,6 +122,9 @@ behaviour.
 | Blend smoothing | 0.3 with Auto, 0.15 otherwise | Runtime "Terrain" + builder (`terrainBlendSmoothing`) |
 | Plate edge clearance | 2 mm | Runtime "Labels" + builder (`furniturePlateClearance`) |
 
+All model coordinates are scaled from ground metres to plate millimetres at
+export time, so configured dash/dot/height values match the printed model.
+
 `disasterPolygonEdgeCurve` keeps its old key for compatibility; `0` still means
 a vertical wall.
 
