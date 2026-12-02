@@ -77,7 +77,7 @@ The wizard now exports **STL**, **3MF**, or **OBJ** from the same built model:
   clipped to the AOI, lifted onto the terrain, with foundation pads.
 - **Administrative boundaries** - village/district/city/province/country walls
   as a tactile dash-dot code following the terrain. Boundary lines are
-  generalized with RDP using the dash/dot/gap size, and the pattern spacing is
+  based on the exact input boundary segments (shared borders removed), and the pattern spacing is
   fitted to each line length so dashes and dots close cleanly without crowding
   or a trailing break. Shared borders between neighbouring admin polygons are
   removed by exact segment dedupe while preserving continuous paths, so the
