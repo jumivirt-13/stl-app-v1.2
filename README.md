@@ -125,6 +125,7 @@ behaviour.
 | DEM resolution | Finest available | Runtime "Terrain" + builder (`terrainDemResolutionMode`, `terrainDemResolutionM`) |
 | Blend smoothing | 0.3 with Auto, 0.15 otherwise | Runtime "Terrain" + builder (`terrainBlendSmoothing`) |
 | Plate edge clearance | 2 mm | Runtime "Labels" + builder (`furniturePlateClearance`) |
+| Scale bar length | Fixed 10 mm | Not configurable; only width/height are adjustable |
 
 All model coordinates are scaled from ground metres to plate millimetres at
 export time, so configured dash/dot/height values match the printed model.
