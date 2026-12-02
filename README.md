@@ -82,7 +82,8 @@ The wizard now exports **STL**, **3MF**, or **OBJ** from the same built model:
   or a trailing break. Shared borders between neighbouring admin polygons are
   removed by exact segment dedupe while preserving continuous paths, so the
   dash-dot pattern does not restart at every vertex and the configured gap is
-  used for every gap.
+  used for every gap. Dot diameter now equals the configured dot length (it no
+  longer inherits the wall half-width).
   Dashes and cylindrical dots are extruded along the local
   terrain normal (not vertically); dashes split adaptively on sharp peaks.
   Horizontal shear is capped so steep slopes cannot push tops into the gap, and
