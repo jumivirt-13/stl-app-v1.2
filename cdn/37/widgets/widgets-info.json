@@ -12940,7 +12940,7 @@
       "type": "widget",
       "version": "1.21.0",
       "exbVersion": "1.21.0",
-      "author": "Your Name",
+      "author": "Fahrul Hidayat",
       "description": "Export 3D scene content within a drawn rectangle to STL, 3MF or OBJ, with terrain-following blended rims for disaster polygons.",
       "copyright": "",
       "license": "http://www.apache.org/licenses/LICENSE-2.0",
