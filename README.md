@@ -129,9 +129,8 @@ export time, so configured dash/dot/height values match the printed model.
 plate frame. **OFF:** print scale is editable and changing it (or the plate size
 or margins) recomputes and zooms the AOI to match that scale.
 
-Map furniture label dome height is measured from the plate base (the margin
-frame thickness is subtracted), while layer label domes are measured from the
-terrain beneath them.
+Map furniture label dome height is measured from the margin frame surface, while
+layer label domes are measured from the terrain beneath them.
 
 `disasterPolygonEdgeCurve` keeps its old key for compatibility; `0` still means
 a vertical wall.
