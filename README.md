@@ -87,7 +87,7 @@ The wizard now exports **STL**, **3MF**, or **OBJ** from the same built model:
   Dashes and cylindrical dots are extruded along the local
   terrain normal (not vertically); dashes split adaptively on sharp peaks.
   Horizontal shear is capped so steep slopes cannot push tops into the gap, and
-  dash sub-blocks are inset at bends to avoid overlaps.
+  dashes are kept at full length through bends so no pattern elements go missing.
 - **Braille labels** - admin names on the map plus furniture labels (title,
   scale bar, print scale) in the margin. Only dot radius and dome height are
   set manually; pitch and cell spacing follow standard Braille ratios.
@@ -98,6 +98,22 @@ The wizard now exports **STL**, **3MF**, or **OBJ** from the same built model:
 - **Margin furniture** - title, alternating-block scale bar, print scale, and a
   3D north arrow.
 - **Preview** - in-widget WebGL preview with orbit camera before download.
+
+---
+
+## Stability and loading performance
+
+Runtime work that used to repeat during map load and parameter edits is now
+coalesced:
+
+- Layer collection runs once per debounced map event and skips React state
+  updates when the collected layer lists have not changed.
+- The 3D preview no longer re-renders on every WebGL frame.
+- Terrain height lookups share one spatial index per terrain mesh instead of
+  rebuilding it for every label, wall, pad, and raster cell.
+- Scene layer views are awaited in parallel; stale zoom/export runs are
+  cancelled, and rapid scale/plate/margin edits are debounced into a single AOI
+  update.
 
 ---
 
@@ -176,7 +192,7 @@ this repository and push.
 
 - **1.2** - smoothed terrain height field with smoothstep disaster blending;
   STL/3MF/OBJ export;
-  format-neutral mesh pipeline.
+  format-neutral mesh pipeline; debounced loading and cancellable AOI updates.
 - **1.1** - draped polygon slabs, exact terrain interpolation, rounded rims,
   half-pipe disaster lines, standing admin dots.
 - **1.0** - initial STL export with terrain, buildings, labels, and margins.
