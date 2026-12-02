@@ -12938,7 +12938,7 @@
       "name": "stl-export-1.2",
       "label": "STL Export 1.2",
       "type": "widget",
-      "version": "1.21.0",
+      "version": "1.2.0",
       "exbVersion": "1.21.0",
       "author": "Fahrul Hidayat",
       "description": "Export 3D scene content within a drawn rectangle to STL, 3MF or OBJ, with terrain-following blended rims for disaster polygons.",
