@@ -16,7 +16,9 @@ layers, roads/rivers, and map-margin furniture.
 
 - The drawn rectangle's scale is now measured with a short probe near the draw
   centre, so even a large square draw stays square instead of falling back to a
-  taller ground box when the probe point lands outside the view.
+  taller ground box when the probe point lands outside the view. The blue
+  overlay is now reprojected from the ground AOI each frame, so it stays
+  consistent with the static layout preview.
 
 ### Smoother disaster polygon blending
 
@@ -78,8 +80,9 @@ The wizard now exports **STL**, **3MF**, or **OBJ** from the same built model:
   generalized with RDP using the dash/dot/gap size, and the pattern spacing is
   fitted to each line length so dashes and dots close cleanly without crowding
   or a trailing break. Shared borders between neighbouring admin polygons are
-  removed by exact segment dedupe, so only the unique input segments are raised
-  (no re-routed or merged geometry).
+  removed by exact segment dedupe while preserving continuous paths, so the
+  dash-dot pattern does not restart at every vertex and the configured gap is
+  used for every gap.
   Dashes and cylindrical dots are extruded along the local
   terrain normal (not vertically); dashes split adaptively on sharp peaks.
   Horizontal shear is capped so steep slopes cannot push tops into the gap, and
