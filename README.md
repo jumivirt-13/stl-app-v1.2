@@ -83,7 +83,7 @@ The wizard now exports **STL**, **3MF**, or **OBJ** from the same built model:
   removed by exact segment dedupe while preserving continuous paths, so the
   dash-dot pattern does not restart at every vertex and the configured gap is
   used for every gap. Dot diameter now equals the configured dot length (it no
-  longer inherits the wall half-width).
+  longer inherits the wall half-width), and dots use the full terrain normal.
   Dashes and cylindrical dots are extruded along the local
   terrain normal (not vertically); dashes split adaptively on sharp peaks.
   Horizontal shear is capped so steep slopes cannot push tops into the gap, and
@@ -125,7 +125,7 @@ behaviour.
 | DEM resolution | Finest available | Runtime "Terrain" + builder (`terrainDemResolutionMode`, `terrainDemResolutionM`) |
 | Blend smoothing | 0.3 with Auto, 0.15 otherwise | Runtime "Terrain" + builder (`terrainBlendSmoothing`) |
 | Plate edge clearance | 2 mm | Runtime "Labels" + builder (`furniturePlateClearance`) |
-| Scale bar length | Fixed 10 mm | Not configurable; only width/height are adjustable |
+| Scale bar length | Auto | Snapped to a round ground distance; only width/height are adjustable |
 
 All model coordinates are scaled from ground metres to plate millimetres at
 export time, so configured dash/dot/height values match the printed model.
